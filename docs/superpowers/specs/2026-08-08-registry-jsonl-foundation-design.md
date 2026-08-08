@@ -102,11 +102,14 @@ Every schema is a complete draft-07 document. Every root and nested object
 uses `additionalProperties: false`. Common envelope declarations are repeated
 inside each schema so that every file remains independently validatable.
 
-The validator module and the common contract tests centrally enforce that the
-shared fields have identical names, types, and constraints across all eleven
-schemas. The implementation does not depend on external `$ref` or `allOf`
-composition whose draft-07 property evaluation would weaken or conflict with
-strict additional-property rejection.
+The validator module and common contract tests centrally enforce identical
+names, types, and constraints for `schema_version`, contract binding,
+`record_id`, `candidate_id`, `evidence_ids`, `provenance`, and
+`last_validation`. The `$schema` and `record_type` constants and the `status`
+enum are intentionally record-type-specific. The implementation does not
+depend on external `$ref` or `allOf` composition whose draft-07 property
+evaluation would weaken or conflict with strict additional-property
+rejection.
 
 ### 4.3 One public entry point and one internal module
 
@@ -619,7 +622,9 @@ child-process, marker, or reparse residue.
 Slice 2 is complete only when:
 
 1. all eleven schemas are valid standalone draft-07 documents;
-2. common envelope constraints are identical across the schemas;
+2. invariant envelope constraints are identical across the schemas, while
+   `$schema`, `record_type`, and `status` retain their documented
+   record-type-specific constraints;
 3. the valid multi-record fixture passes through the public entry point;
 4. every required negative case fails with its stable code and safe line
    location;
